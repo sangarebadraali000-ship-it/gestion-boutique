@@ -1,0 +1,118 @@
+:root {
+  --vert: #14532d;
+  --orange: #c2410c;
+  --fond: #eef2ef;
+  --blanc: #ffffff;
+  --texte: #1c2620;
+  --bordure: #cbd5ce;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+header {
+  background: var(--vert);
+  color: var(--blanc);
+  padding: 1.25rem;
+  text-align: center;
+}
+
+main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Résumé : deux cases côte à côte */
+.resume {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.resume div {
+  background: var(--blanc);
+  padding: 1rem;
+  border-radius: 8px;
+  border-top: 4px solid var(--vert);
+}
+
+.resume div:last-child {
+  border-top-color: var(--orange);
+}
+
+.resume strong {
+  font-size: 1.5rem;
+}
+
+.bloc {
+  background: var(--blanc);
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+input, select, button {
+  font: inherit;
+  padding: 0.7rem;
+  border-radius: 6px;
+  border: 1px solid var(--bordure);
+}
+
+button {
+  background: var(--vert);
+  color: var(--blanc);
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+/* Listes (remplies par JavaScript) */
+ul {
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+li button {
+  padding: 0.4rem 0.7rem;
+}
+
+.supprimer {
+  background: var(--orange);
+}
+
+#graphique {
+  max-height: 300px;
+}

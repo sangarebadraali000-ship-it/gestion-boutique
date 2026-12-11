@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Boutique</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Gestion Boutique</h1>
+  </header>
+
+  <main>
+    <!-- Résumé -->
+    <section class="resume">
+      <div>
+        <p>Total des dépenses</p>
+        <strong id="total-depenses">0 FCFA</strong>
+      </div>
+      <div>
+        <p>Dettes à encaisser</p>
+        <strong id="total-dettes">0 FCFA</strong>
+      </div>
+    </section>
+
+    <!-- Dépenses -->
+    <section class="bloc">
+      <h2>Dépenses</h2>
+      <form id="form-depense">
+        <input type="text" id="libelle" placeholder="Libellé (ex : transport)" required>
+        <input type="number" id="montant" placeholder="Montant en FCFA" min="1" required>
+        <select id="categorie">
+          <option>Marchandises</option>
+          <option>Transport</option>
+          <option>Loyer</option>
+          <option>Électricité</option>
+          <option>Autre</option>
+        </select>
+        <button type="submit">Ajouter la dépense</button>
+      </form>
+      <ul id="liste-depenses"></ul>
+    </section>
+
+    <!-- Graphique -->
+    <section class="bloc">
+      <h2>Dépenses par catégorie</h2>
+      <canvas id="graphique"></canvas>
+    </section>
+
+    <!-- Dettes -->
+    <section class="bloc">
+      <h2>Dettes des clients</h2>
+      <form id="form-dette">
+        <input type="text" id="client" placeholder="Nom du client" required>
+        <input type="number" id="montant-dette" placeholder="Montant dû en FCFA" min="1" required>
+        <button type="submit">Enregistrer la dette</button>
+      </form>
+      <ul id="liste-dettes"></ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

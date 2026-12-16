@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,61 +7,314 @@
   <title>Gestion Boutique</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
+
   <header>
-    <h1>Gestion Boutique</h1>
+    <h1 id="nom-commerce">Gestion Boutique</h1>
+    <p>Votre commerce, votre gestion.</p>
   </header>
 
   <main>
-    <!-- Résumé -->
-    <section class="resume">
-      <div>
-        <p>Total des dépenses</p>
-        <strong id="total-depenses">0 FCFA</strong>
+
+    <!-- NAVIGATION -->
+    <nav class="navigation">
+      <button type="button" class="nav-btn actif" data-page="accueil">Accueil</button>
+      <button type="button" class="nav-btn" data-page="ventes">Ventes</button>
+      <button type="button" class="nav-btn" data-page="produits">Produits et stock</button>
+      <button type="button" class="nav-btn" data-page="depenses">Dépenses</button>
+      <button type="button" class="nav-btn" data-page="clients">Clients et dettes</button>
+      <button type="button" class="nav-btn" data-page="bilan">Bilan financier</button>
+      <button type="button" class="nav-btn" data-page="historique">Historique et reçus</button>
+      <button type="button" class="nav-btn" data-page="parametres">Paramètres</button>
+      <button type="button" class="nav-btn" data-page="compte">Mon compte</button>
+
+    </nav>
+
+    <!-- ACCUEIL -->
+    <section id="page-accueil" class="page active">
+      <h2>Tableau de bord</h2>
+      <p>Bienvenue dans votre espace de gestion.</p>
+
+      <section class="resume">
+        <div>
+          <p>Ventes du jour</p>
+          <strong id="ventes-jour">0 FCFA</strong>
+        </div>
+
+        <div>
+          <p>Total des dépenses</p>
+          <strong id="total-depenses">0 FCFA</strong>
+        </div>
+
+        <div>
+          <p>Dettes à encaisser</p>
+          <strong id="total-dettes">0 FCFA</strong>
+        </div>
+
+        <div>
+          <p>Produits en stock</p>
+          <strong id="nombre-produits">0</strong>
+        </div>
+      </section>
+    </section>
+
+    <!-- VENTES -->
+    <section id="page-ventes" class="page">
+      <h2>Ventes</h2>
+      <p>Enregistrer une nouvelle vente et choisir le mode de paiement.</p>
+
+      <div class="bloc">
+        <h3>Nouvelle vente</h3>
+
+        <form id="form-vente">
+          <label for="produit-vente">Produit :</label>
+          <select id="produit-vente" required>
+            <option value="">Choisir un produit</option>
+          </select>
+
+          <label for="quantite-vente">Quantité vendue :</label>
+          <input type="number" id="quantite-vente" min="1" step="1" required>
+
+          <label for="prix-vente-unitaire">Prix de vente unitaire :</label>
+          <input type="number" id="prix-vente-unitaire" min="0" required>
+
+          <label for="mode-paiement">Mode de paiement :</label>
+          <select id="mode-paiement" required>
+            <option value="">Choisir un mode de paiement</option>
+            <option value="Espèces">Espèces</option>
+            <option value="Wave">Wave</option>
+            <option value="Orange Money">Orange Money</option>
+            <option value="MTN Money">MTN Money</option>
+            <option value="Moov Money">Moov Money</option>
+            <option value="Crédit">Crédit</option>
+          </select>
+
+          <p>
+            Montant total :
+            <strong id="montant-total-vente">0 FCFA</strong>
+          </p>
+
+          <button type="submit">Enregistrer la vente</button>
+        </form>
       </div>
-      <div>
-        <p>Dettes à encaisser</p>
-        <strong id="total-dettes">0 FCFA</strong>
+
+      <div class="bloc">
+        <h3>Historique des ventes</h3>
+        <ul id="liste-ventes"></ul>
       </div>
     </section>
 
-    <!-- Dépenses -->
-    <section class="bloc">
-      <h2>Dépenses</h2>
-      <form id="form-depense">
-        <input type="text" id="libelle" placeholder="Libellé (ex : transport)" required>
-        <input type="number" id="montant" placeholder="Montant en FCFA" min="1" required>
-        <select id="categorie">
-          <option>Marchandises</option>
-          <option>Transport</option>
-          <option>Loyer</option>
-          <option>Électricité</option>
-          <option>Autre</option>
-        </select>
-        <button type="submit">Ajouter la dépense</button>
-      </form>
-      <ul id="liste-depenses"></ul>
+    <!-- PRODUITS -->
+    <section id="page-produits" class="page">
+      <h2>Produits et stock</h2>
+
+      <div class="bloc">
+        <h3>Mes catégories</h3>
+
+        <form id="form-categorie">
+          <input type="text" id="nom-categorie"
+            placeholder="Nom de la catégorie (ex : Parfums)" required>
+          <button type="submit">Ajouter une catégorie</button>
+        </form>
+
+        <ul id="liste-categories"></ul>
+      </div>
+
+      <div class="bloc">
+        <h3>Ajouter un produit</h3>
+
+        <form id="form-produit">
+          <input type="text" id="nom-produit"
+            placeholder="Nom du produit" required>
+
+          <select id="categorie-produit" required>
+            <option value="">Choisir une catégorie</option>
+          </select>
+
+          <input type="number" id="prix-achat"
+            placeholder="Prix d'achat en FCFA" min="0" required>
+
+          <input type="number" id="prix-vente"
+            placeholder="Prix de vente en FCFA" min="1" required>
+
+          <input type="number" id="quantite-stock"
+            placeholder="Quantité en stock" min="0" step="1" required>
+
+          <input type="number" id="seuil-stock"
+            placeholder="Seuil d'alerte du stock" min="0" step="1" value="5" required>
+
+          <input type="text" id="unite-produit"
+            placeholder="Unité (ex : pièce, carton, kg)" required>
+
+          <button type="submit">Enregistrer le produit</button>
+        </form>
+      </div>
+
+      <div class="bloc">
+        <h3>Mes produits</h3>
+        <ul id="liste-produits"></ul>
+      </div>
     </section>
 
-    <!-- Graphique -->
-    <section class="bloc">
-      <h2>Dépenses par catégorie</h2>
-      <canvas id="graphique"></canvas>
+    <!-- DEPENSES -->
+    <section id="page-depenses" class="page">
+      <h2>Gestion des dépenses</h2>
+
+      <div class="bloc">
+        <form id="form-depense">
+          <input type="text" id="libelle"
+            placeholder="Libellé de la dépense" required>
+
+          <input type="number" id="montant"
+            placeholder="Montant en FCFA" min="1" required>
+
+          <select id="categorie">
+            <option>Marchandises</option>
+            <option>Transport</option>
+            <option>Loyer</option>
+            <option>Électricité</option>
+            <option>Autre</option>
+          </select>
+
+          <button type="submit">Ajouter la dépense</button>
+        </form>
+
+        <h3>Liste des dépenses</h3>
+        <ul id="liste-depenses"></ul>
+      </div>
     </section>
 
-    <!-- Dettes -->
-    <section class="bloc">
-      <h2>Dettes des clients</h2>
-      <form id="form-dette">
-        <input type="text" id="client" placeholder="Nom du client" required>
-        <input type="number" id="montant-dette" placeholder="Montant dû en FCFA" min="1" required>
-        <button type="submit">Enregistrer la dette</button>
-      </form>
-      <ul id="liste-dettes"></ul>
+    <!-- CLIENTS ET DETTES -->
+    <section id="page-clients" class="page">
+      <h2>Clients et dettes</h2>
+
+      <div class="bloc">
+        <form id="form-dette">
+          <input type="text" id="client"
+            placeholder="Nom du client" required>
+
+          <input type="number" id="montant-dette"
+            placeholder="Montant dû en FCFA" min="1" required>
+
+          <button type="submit">Enregistrer la dette</button>
+        </form>
+
+        <h3>Liste des dettes</h3>
+        <ul id="liste-dettes"></ul>
+      </div>
     </section>
+
+    <!-- BILAN -->
+    <section id="page-bilan" class="page">
+      <h2>Bilan financier</h2>
+
+      <div class="bloc">
+        <p>Total des ventes : <strong id="bilan-ventes">0 FCFA</strong></p>
+        <p>Total des dépenses : <strong id="bilan-depenses">0 FCFA</strong></p>
+        <p>Bénéfice brut estimé : <strong id="bilan-benefice">0 FCFA</strong></p>
+        <p>Dettes restantes : <strong id="bilan-dettes">0 FCFA</strong></p>
+      </div>
+    </section>
+
+    <!-- HISTORIQUE -->
+    <section id="page-historique" class="page">
+      <h2>Historique et reçus</h2>
+      <p>Consultez vos anciennes transactions et imprimez les reçus.</p>
+
+      <div class="bloc">
+        <h3>Historique de toutes les ventes</h3>
+        <p id="nombre-ventes-historique">Nombre de ventes : 0</p>
+        <ul id="liste-historique"></ul>
+      </div>
+    </section>
+
+    <!-- PARAMETRES -->
+    <section id="page-parametres" class="page">
+      <h2>Paramètres du commerce</h2>
+
+      <div class="bloc">
+        <h3>Informations de votre commerce</h3>
+
+        <form id="form-commerce">
+          <label for="nom-boutique">Nom du commerce :</label>
+          <input type="text" id="nom-boutique"
+            placeholder="Nom de votre commerce" required>
+
+          <label for="type-commerce">Type de commerce :</label>
+          <select id="type-commerce" required>
+            <option value="">Choisir un type</option>
+            <option value="Commerce général">Commerce général</option>
+            <option value="Cosmétiques et parfums">Cosmétiques et parfums</option>
+            <option value="Alimentation">Alimentation</option>
+            <option value="Vêtements">Vêtements</option>
+            <option value="Électronique">Électronique</option>
+            <option value="Autre">Autre</option>
+          </select>
+
+          <label for="logo-commerce">Logo du commerce (facultatif) :</label>
+          <input type="file" id="logo-commerce" accept="image/*">
+
+          <button type="submit">Enregistrer les paramètres</button>
+        </form>
+
+        <p id="message-commerce"></p>
+      </div>
+    </section>
+
+
+
+<!-- PAGE MON COMPTE -->
+<section id="page-compte" class="page">
+  <h2>Mon compte</h2>
+  <p>Connectez-vous pour retrouver vos données sur vos autres appareils.</p>
+
+  <div class="bloc" id="zone-authentification">
+    <h3>Créer un compte</h3>
+    <form id="form-inscription">
+      <label for="email-inscription">Adresse e-mail :</label>
+      <input type="email" id="email-inscription" required>
+
+      <label for="motdepasse-inscription">Mot de passe :</label>
+      <input type="password" id="motdepasse-inscription"
+        minlength="6" required>
+
+      <button type="submit">Créer mon compte</button>
+    </form>
+
+    <hr>
+
+    <h3>Déjà inscrit ? Connectez-vous</h3>
+    <form id="form-connexion">
+      <label for="email-connexion">Adresse e-mail :</label>
+      <input type="email" id="email-connexion" required>
+
+      <label for="motdepasse-connexion">Mot de passe :</label>
+      <input type="password" id="motdepasse-connexion" required>
+
+      <button type="submit">Se connecter</button>
+    </form>
+
+    <button type="button" id="bouton-mot-de-passe">
+      Mot de passe oublié ?
+    </button>
+  </div>
+
+  <div class="bloc" id="zone-compte-connecte" hidden>
+    <h3>Compte connecté</h3>
+    <p id="email-utilisateur"></p>
+    <p id="statut-synchronisation">Chargement...</p>
+    <button type="button" id="bouton-deconnexion">
+      Se déconnecter
+    </button>
+  </div>
+
+  <p id="message-authentification"></p>
+</section>
+
+
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="js/app.js"></script>
+ <script type="module" src="js/app.js"></script>
 </body>
 </html>

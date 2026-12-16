@@ -1,11 +1,29 @@
+
+/* =========================================
+   1. COULEURS ET VARIABLES
+========================================= */
+
 :root {
-  --vert: #14532d;
-  --orange: #c2410c;
-  --fond: #eef2ef;
-  --blanc: #ffffff;
-  --texte: #1c2620;
-  --bordure: #cbd5ce;
+  --bleu: #172554;
+  --bleu-clair: #263b70;
+  --turquoise: #0D9488;
+  --turquoise-clair: #CCFBF1;
+  --orange: #F59E0B;
+  --fond: #F4F7FB;
+  --blanc: #FFFFFF;
+  --texte: #1E293B;
+  --texte-secondaire: #64748B;
+  --bordure: #E2E8F0;
+  --rouge: #DC2626;
+
+  --ombre: 0 4px 15px rgba(23, 37, 84, 0.06);
+  --ombre-forte: 0 8px 25px rgba(23, 37, 84, 0.10);
+  --rayon: 14px;
 }
+
+/* =========================================
+   2. BASE GÉNÉRALE
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -14,105 +32,475 @@
 }
 
 body {
-  font-family: system-ui, sans-serif;
+  font-family: "Segoe UI", system-ui, sans-serif;
   background: var(--fond);
   color: var(--texte);
+  line-height: 1.6;
+  min-height: 100vh;
 }
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =========================================
+   3. EN-TÊTE
+========================================= */
 
 header {
-  background: var(--vert);
+  background: linear-gradient(120deg, var(--bleu), var(--bleu-clair));
   color: var(--blanc);
-  padding: 1.25rem;
-  text-align: center;
+  padding: 25px 30px;
+  text-align: left;
+  box-shadow: var(--ombre);
 }
+
+header h1 {
+  font-size: 1.8rem;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   4. CONTENU PRINCIPAL
+========================================= */
 
 main {
-  max-width: 700px;
+  width: 100%;
+  max-width: 1250px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 28px 24px;
 }
 
-/* Résumé : deux cases côte à côte */
+/* =========================================
+   5. NAVIGATION HORIZONTALE
+========================================= */
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  background: var(--blanc);
+  padding: 12px;
+  margin-bottom: 28px;
+
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.nav-btn {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+
+  background: transparent;
+  color: var(--texte-secondaire);
+
+  font-size: 0.91rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.nav-btn::before {
+  font-size: 1.1rem;
+}
+
+.nav-btn[data-page="accueil"]::before {
+  content: "🏠";
+}
+
+.nav-btn[data-page="ventes"]::before {
+  content: "🛒";
+}
+
+.nav-btn[data-page="produits"]::before {
+  content: "📦";
+}
+
+.nav-btn[data-page="depenses"]::before {
+  content: "💸";
+}
+
+.nav-btn[data-page="clients"]::before {
+  content: "👥";
+}
+
+.nav-btn[data-page="bilan"]::before {
+  content: "📊";
+}
+
+.nav-btn[data-page="historique"]::before {
+  content: "🧾";
+}
+
+.nav-btn[data-page="parametres"]::before {
+  content: "⚙️";
+}
+
+.nav-btn:hover {
+  background: #F1F5F9;
+  color: var(--bleu);
+  transform: translateY(-1px);
+}
+
+.nav-btn.actif {
+  background: var(--bleu);
+  color: var(--blanc);
+  box-shadow: 0 3px 10px rgba(23, 37, 84, 0.18);
+}
+
+/* =========================================
+   6. AFFICHAGE DES PAGES
+========================================= */
+
+.page {
+  display: none;
+  animation: apparition 0.25s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   7. TITRES
+========================================= */
+
+h2 {
+  color: var(--bleu);
+  font-size: 1.4rem;
+  font-weight: 750;
+  margin-bottom: 20px;
+}
+
+h3 {
+  color: var(--bleu);
+  font-size: 1.08rem;
+  margin-bottom: 12px;
+}
+
+/* =========================================
+   8. CARTES DU TABLEAU DE BORD
+========================================= */
+
 .resume {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 25px;
 }
 
 .resume div {
   background: var(--blanc);
-  padding: 1rem;
-  border-radius: 8px;
-  border-top: 4px solid var(--vert);
+  padding: 22px;
+  border-radius: var(--rayon);
+  border: 1px solid var(--bordure);
+  border-left: 5px solid var(--turquoise);
+  box-shadow: var(--ombre);
+  transition: 0.2s ease;
+}
+
+.resume div:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--ombre-forte);
 }
 
 .resume div:last-child {
-  border-top-color: var(--orange);
+  border-left-color: var(--orange);
+}
+
+.resume p {
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+  margin-bottom: 8px;
 }
 
 .resume strong {
-  font-size: 1.5rem;
+  display: block;
+  color: var(--bleu);
+  font-size: 1.55rem;
+  font-weight: 750;
+  overflow-wrap: anywhere;
 }
+
+/* =========================================
+   9. BLOCS ET CONTENUS
+========================================= */
 
 .bloc {
   background: var(--blanc);
-  padding: 1rem;
-  border-radius: 8px;
-  margin-bottom: 1rem;
+  padding: 25px;
+  border-radius: var(--rayon);
+  margin-bottom: 22px;
+  border: 1px solid var(--bordure);
+  box-shadow: var(--ombre);
 }
 
-h2 {
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
-}
+/* =========================================
+   10. FORMULAIRES
+========================================= */
 
 form {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 13px;
 }
 
-input, select, button {
-  font: inherit;
-  padding: 0.7rem;
-  border-radius: 6px;
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+
   border: 1px solid var(--bordure);
+  border-radius: 10px;
+
+  background: var(--blanc);
+  color: var(--texte);
+  font-size: 0.95rem;
+
+  outline: none;
+  transition: 0.2s ease;
 }
+
+input::placeholder,
+textarea::placeholder {
+  color: #94A3B8;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--turquoise);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* =========================================
+   11. BOUTONS
+========================================= */
 
 button {
-  background: var(--vert);
-  color: var(--blanc);
   border: none;
-  cursor: pointer;
+  border-radius: 9px;
+  font-weight: 650;
+}
+
+form button {
+  width: 100%;
+  padding: 13px 18px;
+  background: var(--turquoise);
+  color: var(--blanc);
+}
+
+form button:hover {
+  background: #0F766E;
+  transform: translateY(-1px);
 }
 
 button:hover {
-  opacity: 0.9;
+  filter: brightness(0.96);
 }
 
-/* Listes (remplies par JavaScript) */
-ul {
-  list-style: none;
+button:active {
+  transform: scale(0.98);
 }
+
+/* =========================================
+   12. LISTES
+========================================= */
 
 li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--bordure);
+  gap: 15px;
+
+  padding: 15px;
+  margin-bottom: 10px;
+
+  background: #FAFCFF;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
 }
 
 li button {
-  padding: 0.4rem 0.7rem;
+  width: auto;
+  min-width: 95px;
+  padding: 9px 13px;
+  background: var(--turquoise);
+  color: var(--blanc);
 }
 
-.supprimer {
-  background: var(--orange);
+li button:hover {
+  background: #0F766E;
 }
 
-#graphique {
-  max-height: 300px;
+li button.supprimer,
+button.supprimer {
+  background: var(--rouge);
+  color: var(--blanc);
+}
+
+li button.supprimer:hover,
+button.supprimer:hover {
+  background: #B91C1C;
+}
+
+/* =========================================
+   13. TABLEAUX
+========================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  background: var(--blanc);
+}
+
+th,
+td {
+  padding: 13px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+}
+
+th {
+  background: #F1F5F9;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+tr:hover td {
+  background: #F8FAFC;
+}
+
+/* =========================================
+   14. PETITS ÉCRANS ET TÉLÉPHONES
+========================================= */
+
+@media (max-width: 900px) {
+  .resume {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .navigation {
+    gap: 7px;
+  }
+
+  .nav-btn {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  main {
+    padding: 16px 12px;
+  }
+
+  .navigation {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    padding: 12px 6px;
+    font-size: 0.82rem;
+    white-space: normal;
+  }
+
+  .resume {
+    gap: 10px;
+  }
+
+  .resume div {
+    padding: 14px;
+  }
+
+  .resume p {
+    font-size: 0.8rem;
+  }
+
+  .resume strong {
+    font-size: 1.15rem;
+  }
+
+  .bloc {
+    padding: 17px;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  li button {
+    width: 100%;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 350px) {
+  .resume {
+    grid-template-columns: 1fr;
+  }
 }
